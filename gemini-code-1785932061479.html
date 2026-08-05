@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Kiểm Tra Tiếng Anh - Ms Lê Hằng English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    :root {
+      --primary-purple: #8854C0;
+      --primary-yellow: #FDCB6E;
+      --primary-teal: #00C9A7;
+      --correct-green: #00D26A;
+      --wrong-red: #FF4757;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-color: #2d3436;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #8854C0, #ee5253, #00C9A7, #FDCB6E);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      color: var(--text-color);
+      padding: 20px 12px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.22'%3E%3Cpath d='M0 0h20v20H0V0zm10 17l-4-7h8l-4 7zm40-10l4 7h-8l4-7zm0 20h20v20H50V20zm10 17l-4-7h8l-4 7zM10 50h20v20H10V50zm10 17l-4-7h8l-4 7zm40-10l4 7h-8l4-7z'/%3E%3Ccircle cx='40' cy='10' r='5'/%3E%3Ccircle cx='10' cy='40' r='4'/%3E%3Ccircle cx='70' cy='40' r='6'/%3E%3Cpath d='M35 65l5-10 5 10z'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-wrapper {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .teacher-title {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 5px 18px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .warning-box {
+      background: #FFF3CD;
+      border: 3px solid #FFEBAA;
+      border-left: 8px solid #FFC107;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      animation: pulse 2.5s infinite;
+      text-align: center;
+    }
+
+    .warning-box h4 {
+      color: #856404;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .warning-box p {
+      color: #856404;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .warning-box .highlight-text {
+      color: #d63031;
+      font-weight: 900;
+      text-decoration: underline;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+      100% { transform: scale(1); }
+    }
+
+    .section-badge {
+      background: #6c5ce7;
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+      border: 4px solid #ffffff;
+      position: relative;
+    }
+
+    .question-card h3 {
+      font-size: 1.1rem;
+      color: #2d3436;
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-weight: 800;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .btn-option {
+      background-color: #ffffff;
+      border: 3px solid #dfe6e9;
+      border-bottom: 6px solid #b2bec3;
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #2d3436;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      outline: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      line-height: 1.45;
+    }
+
+    .btn-option:hover:not(.disabled) {
+      transform: translateY(-2px);
+      background-color: #f8f9fa;
+      border-color: #c8d6e5;
+    }
+
+    .btn-option:active:not(.disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .btn-option.correct {
+      background-color: #d4edda !important;
+      border-color: var(--correct-green) !important;
+      border-bottom-color: #00b894 !important;
+      color: #155724 !important;
+    }
+
+    .btn-option.wrong {
+      background-color: #f8d7da !important;
+      border-color: var(--wrong-red) !important;
+      border-bottom-color: #d63031 !important;
+      color: #721c24 !important;
+    }
+
+    .disabled {
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .shake {
+      animation: shakeAnim 0.4s ease-in-out;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .explanation-box {
+      margin-top: 20px;
+      background: #f0f7ff;
+      border: 3px dashed #74b9ff;
+      border-radius: 18px;
+      padding: 18px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 900;
+      color: #0984e3;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .explanation-content {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #2d3436;
+    }
+
+    .explanation-step {
+      margin-bottom: 10px;
+    }
+
+    .explanation-step strong {
+      color: #2e86de;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .submit-container {
+      text-align: center;
+      margin: 35px 0 20px 0;
+    }
+
+    .btn-submit {
+      background-color: var(--primary-teal);
+      color: white;
+      border: none;
+      border-bottom: 6px solid #00b894;
+      border-radius: 25px;
+      padding: 16px 42px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      background-color: #00cec9;
+    }
+
+    .btn-submit:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 26px;
+      padding: 32px 28px;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .score-badge {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: var(--primary-purple);
+      margin: 15px 0;
+    }
+
+    .feedback-msg {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2d3436;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      background: #f1f2f6;
+      padding: 15px;
+      border-radius: 16px;
+    }
+
+    .btn-close {
+      background: var(--primary-purple);
+      color: white;
+      border: none;
+      border-bottom: 4px solid #6c5ce7;
+      padding: 12px 30px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-wrapper">
+      <div class="teacher-title">Giáo viên tạo: Ms Lê Hằng English</div>
+    </div>
+
+    <div class="warning-box">
+      <h4>⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</h4>
+      <p>
+        Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+        Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+        <span class="highlight-text">* Kéo tới đâu, làm tới đó! *</span>
+      </p>
+    </div>
+
+    <div id="quiz-body"></div>
+
+    <div class="submit-container">
+      <button class="btn-submit" onclick="submitQuiz()">🎉 NỘP BÀI THI 🎉</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-card">
+      <h2>🏆 KẾT QUẢ BÀI THI 🏆</h2>
+      <div class="score-badge" id="scoreDisplay">0/0</div>
+      <div class="feedback-msg" id="feedbackText"></div>
+      <button class="btn-close" onclick="closeModal()">Xem Lại Đáp Án & Giải Thích</button>
+    </div>
+  </div>
+
+  <script>
+    const AudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (AudioCtx.state === 'suspended') {
+        AudioCtx.resume();
+      }
+      const osc = AudioCtx.createOscillator();
+      const gain = AudioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(AudioCtx.destination);
+
+      if (type === 'correct') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, AudioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, AudioCtx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(783.99, AudioCtx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.3, AudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, AudioCtx.currentTime + 0.4);
+        osc.start();
+        osc.stop(AudioCtx.currentTime + 0.4);
+      } else {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, AudioCtx.currentTime);
+        osc.frequency.setValueAtTime(160, AudioCtx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.35, AudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, AudioCtx.currentTime + 0.35);
+        osc.start();
+        osc.stop(AudioCtx.currentTime + 0.35);
+      }
+    }
+
+    const quizData = [
+      {
+        id: 87,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 87: Cleaning is not a fun ________ for many families, but it is important. (ACT)",
+        options: [
+          { text: "A. activity", correct: true },
+          { text: "B. action", correct: false },
+          { text: "C. actor", correct: false },
+          { text: "D. active", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Dọn dẹp không phải là một hoạt động vui vẻ đối với nhiều gia đình, nhưng nó rất quan trọng.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. activity (n): hoạt động<br>• B. action (n): hành động<br>• C. actor (n): diễn viên<br>• D. active (adj): năng động</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau tính từ 'fun' cần Danh từ chỉ hoạt động ➔ <code>activity</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B là hành động cụ thể, C chỉ người, D là tính từ.</div>"
+      },
+      {
+        id: 88,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 88: If you need ________ to get started, set yourself a goal and a reward! (MOTIVATE)",
+        options: [
+          { text: "A. motivation", correct: true },
+          { text: "B. motive", correct: false },
+          { text: "C. motivated", correct: false },
+          { text: "D. motivational", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Nếu bạn cần động lực để bắt đầu, hãy tự đặt mục tiêu và phần thưởng!\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. motivation (n): động lực tinh thần<br>• B. motive (n): động cơ (tội phạm)<br>• C. motivated (adj): có động lực<br>• D. motivational (adj): truyền động lực</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau 'need' cần Danh từ làm tân ngữ ➔ <code>motivation</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B chỉ động cơ xấu, C & D là tính từ.</div>"
+      },
+      {
+        id: 89,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 89: Bring a ________ bag when you go shopping instead of using plastic bags. (REUSE)",
+        options: [
+          { text: "A. reusable", correct: true },
+          { text: "B. reuse", correct: false },
+          { text: "C. reusing", correct: false },
+          { text: "D. reusability", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Hãy mang theo túi có thể tái sử dụng khi đi mua sắm thay vì dùng túi nilon.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. reusable (adj): có thể tái sử dụng<br>• B. reuse (v): tái sử dụng<br>• C. reusing (v-ing): việc tái sử dụng<br>• D. reusability (n): khả năng tái sử dụng</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Trước danh từ 'bag' cần Tính từ bổ nghĩa ➔ <code>reusable bag</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B là động từ, C là V-ing, D là danh từ.</div>"
+      },
+      {
+        id: 90,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 90: I'm lucky to have such a ________ brother who always gives me help when I need it. (SUPPORT)",
+        options: [
+          { text: "A. supportive", correct: true },
+          { text: "B. support", correct: false },
+          { text: "C. supporter", correct: false },
+          { text: "D. supporting", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi may mắn có người anh trai luôn ủng hộ và giúp đỡ tôi khi cần.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. supportive (adj): hay giúp đỡ/ủng hộ<br>• B. support (v/n): sự ủng hộ<br>• C. supporter (n): người hâm mộ<br>• D. supporting (adj): vai phụ</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Trước danh từ 'brother' chọn Tính từ <code>supportive</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B & C là danh từ, D dùng cho vai diễn phụ.</div>"
+      },
+      {
+        id: 91,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 91: I strongly ________ everyone to go and see this important film. (COURAGE)",
+        options: [
+          { text: "A. encourage", correct: true },
+          { text: "B. courage", correct: false },
+          { text: "C. courageous", correct: false },
+          { text: "D. encouragement", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi khuyến khích mọi người đi xem bộ phim quan trọng này.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. encourage (v): khuyến khích<br>• B. courage (n): sự dũng cảm<br>• C. courageous (adj): dũng cảm<br>• D. encouragement (n): sự khuyến khích</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau trạng từ 'strongly' cần Động từ chính ➔ <code>encourage</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B & D là danh từ, C là tính từ.</div>"
+      },
+      {
+        id: 92,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 92: Leaving your appliances on when not in use wastes electricity and creates ________ situations. (DANGER)",
+        options: [
+          { text: "A. dangerous", correct: true },
+          { text: "B. danger", correct: false },
+          { text: "C. dangerously", correct: false },
+          { text: "D. endanger", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bật các thiết bị khi không dùng làm lãng phí điện và tạo ra tình huống nguy hiểm.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. dangerous (adj): nguy hiểm<br>• B. danger (n): sự nguy hiểm<br>• C. dangerously (adv): một cách nguy hiểm<br>• D. endanger (v): gây nguy hiểm</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Trước danh từ 'situations' cần Tính từ ➔ <code>dangerous</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B là danh từ, C là trạng từ, D là động từ.</div>"
+      },
+      {
+        id: 93,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 93: Doing chores as a family will help ________ family bonds. (STRENGTH)",
+        options: [
+          { text: "A. strengthen", correct: true },
+          { text: "B. strength", correct: false },
+          { text: "C. strong", correct: false },
+          { text: "D. strongly", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Làm việc nhà cùng nhau sẽ giúp củng cố tình cảm gia đình.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. strengthen (v): củng cố / làm mạnh thêm<br>• B. strength (n): sức mạnh<br>• C. strong (adj): mạnh mẽ<br>• D. strongly (adv): một cách mạnh mẽ</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Cấu trúc <code>help + V-bare</code> ➔ chọn động từ <code>strengthen</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B là danh từ, C là tính từ, D là trạng từ.</div>"
+      },
+      {
+        id: 94,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 94: There are many ________ participants in this show. (TALENT)",
+        options: [
+          { text: "A. talented", correct: true },
+          { text: "B. talent", correct: false },
+          { text: "C. talently", correct: false },
+          { text: "D. talents", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Có rất nhiều thí sinh tài năng trong chương trình này.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. talented (adj): có tài năng<br>• B. talent (n): tài năng<br>• C. talently: từ sai chính tả<br>• D. talents (n): các tài năng</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Trước danh từ chỉ người 'participants' cần Tính từ ➔ <code>talented</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B & D là danh từ, C viết sai.</div>"
+      },
+      {
+        id: 95,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 95: We are really looking forward to her ________ this Sunday. (PERFORM)",
+        options: [
+          { text: "A. performance", correct: true },
+          { text: "B. performer", correct: false },
+          { text: "C. perform", correct: false },
+          { text: "D. performing", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Chúng tôi rất mong chờ buổi biểu diễn của cô ấy Chủ nhật này.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. performance (n): buổi biểu diễn<br>• B. performer (n): người biểu diễn<br>• C. perform (v): biểu diễn<br>• D. performing (v-ing): việc biểu diễn</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau tính từ sở hữu <code>her + Danh từ chỉ sự kiện</code> ➔ <code>performance</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B chỉ người, C là động từ, D là V-ing.</div>"
+      },
+      {
+        id: 96,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 96: Record companies and many musicians are very ________ that people can listen to their music without paying for it. (HAPPY)",
+        options: [
+          { text: "A. unhappy", correct: true },
+          { text: "B. happy", correct: false },
+          { text: "C. happiness", correct: false },
+          { text: "D. unhappily", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Các công ty thu âm và nhạc sĩ không hài lòng vì mọi người nghe nhạc không trả tiền.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. unhappy (adj): không vui / không hài lòng<br>• B. happy (adj): vui vẻ (ngược nghĩa)<br>• C. happiness (n): sự hạnh phúc<br>• D. unhappily (adv): một cách bất hạnh</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau 'are very' cần Tính từ mang nghĩa tiêu cực ➔ <code>unhappy</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B ngược nghĩa, C là danh từ, D là trạng từ.</div>"
+      },
+      {
+        id: 97,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 97: I've made it to the semi-finals of the ________. (COMPETE)",
+        options: [
+          { text: "A. competition", correct: true },
+          { text: "B. competitor", correct: false },
+          { text: "C. competitive", correct: false },
+          { text: "D. compete", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi đã lọt vào vòng bán kết của cuộc thi.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. competition (n): cuộc thi<br>• B. competitor (n): đối thủ<br>• C. competitive (adj): cạnh tranh<br>• D. compete (v): cạnh tranh</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau mạo từ <code>the + Danh từ</code> ➔ <code>competition</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B chỉ người (đối thủ), C là tính từ, D là động từ.</div>"
+      },
+      {
+        id: 98,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 98: The piano is a great ________ instrument for beginners. (MUSIC)",
+        options: [
+          { text: "A. musical", correct: true },
+          { text: "B. music", correct: false },
+          { text: "C. musician", correct: false },
+          { text: "D. musically", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Đàn piano là nhạc cụ tuyệt vời cho người mới học.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. musical (adj): thuộc âm nhạc<br>• B. music (n): âm nhạc<br>• C. musician (n): nhạc sĩ<br>• D. musically (adv): về âm nhạc</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Cụm từ cố định <code>musical instrument</code> (nhạc cụ).</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B & C là danh từ, D là trạng từ.</div>"
+      },
+      {
+        id: 99,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 99: My friend and I were so ________ to go to the Youth Music Festival. (EXCITE)",
+        options: [
+          { text: "A. excited", correct: true },
+          { text: "B. exciting", correct: false },
+          { text: "C. excitement", correct: false },
+          { text: "D. excite", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi và bạn tôi rất hào hứng đi Lễ hội Âm nhạc Thanh niên.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. excited (adj): hào hứng (cảm xúc người)<br>• B. exciting (adj): thú vị (bản chất)<br>• C. excitement (n): sự hào hứng<br>• D. excite (v): làm hào hứng</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Chỉ cảm xúc con người sau 'were so' ➔ <code>excited</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B đuôi -ing chỉ vật, C là danh từ, D là động từ.</div>"
+      },
+      {
+        id: 100,
+        section: "I. Complete each sentence using the correct form of the word in brackets.",
+        question: "Question 100: The club's activity will raise people's awareness of ________ issues. (ENVIRONMENT)",
+        options: [
+          { text: "A. environmental", correct: true },
+          { text: "B. environment", correct: false },
+          { text: "C. environmentally", correct: false },
+          { text: "D. environmentalist", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Hoạt động của câu lạc bộ sẽ nâng cao nhận thức về vấn đề môi trường.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong><br>• A. environmental (adj): thuộc môi trường<br>• B. environment (n): môi trường<br>• C. environmentally (adv): về môi trường<br>• D. environmentalist (n): nhà môi trường</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Cụm <code>environmental issues</code> (các vấn đề môi trường).</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B & D là danh từ, C là trạng từ.</div>"
+      },
+      {
+        id: 101,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 101: Normally, my mom is responsible ________ doing the laundry.",
+        options: [
+          { text: "A. for", correct: true },
+          { text: "B. with", correct: false },
+          { text: "C. to", correct: false },
+          { text: "D. in", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Thông thường, mẹ tôi chịu trách nhiệm giặt giũ.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>be responsible for + V-ing</code> (chịu trách nhiệm làm gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ đi với 'responsible' bắt buộc là <code>for</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> 'with', 'to', 'in' không đi với 'responsible'.</div>"
+      },
+      {
+        id: 102,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 102: Do you and your brother help ________ the housework?",
+        options: [
+          { text: "A. with", correct: true },
+          { text: "B. for", correct: false },
+          { text: "C. on", correct: false },
+          { text: "D. to", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bạn và anh trai có phụ giúp việc nhà không?\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>help with + Noun</code> (phụ giúp việc gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ chuẩn đi với 'help + housework' là <code>with</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không đi với 'help + housework'.</div>"
+      },
+      {
+        id: 103,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 103: The famous song \"Nang am xa dan\" was written ________ Nguyen Thanh Tung.",
+        options: [
+          { text: "A. by", correct: true },
+          { text: "B. with", correct: false },
+          { text: "C. from", correct: false },
+          { text: "D. for", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bài hát 'Nắng ấm xa dần' được sáng tác bởi Nguyễn Thanh Tùng.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> Câu bị động <code>was written + by + Tác giả</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> <code>by</code> chỉ người thực hiện hành động/tác giả.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không chỉ tác giả trong câu bị động.</div>"
+      },
+      {
+        id: 104,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 104: I've got a couple of posters of my favourite artists ________ the wall.",
+        options: [
+          { text: "A. on", correct: true },
+          { text: "B. in", correct: false },
+          { text: "C. at", correct: false },
+          { text: "D. above", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi có treo vài bức poster trên tường.\"</div><div class='explanation-step'><strong>2. Phân tích giới từ:</strong> <code>on the wall</code> (trên bề mặt tường).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Vị trí dán tiếp xúc bề mặt dùng <code>on</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B (in) nghĩa là trong lòng tường, C & D không hợp lý.</div>"
+      },
+      {
+        id: 105,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 105: The Ham Rong area of Sapa is full ________ fresh air because it is 2800 meters above sea level.",
+        options: [
+          { text: "A. of", correct: true },
+          { text: "B. with", correct: false },
+          { text: "C. in", correct: false },
+          { text: "D. for", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Khu vực Hàm Rồng tràn ngập không khí trong lành.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>be full of + Noun</code> (đầy/tràn ngập cái gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ đi với 'full' là <code>of</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> 'with' chỉ đi với 'filled with', không đi với 'full'.</div>"
+      },
+      {
+        id: 106,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 106: I've received replies from everybody ________ Jane.",
+        options: [
+          { text: "A. except", correct: true },
+          { text: "B. with", correct: false },
+          { text: "C. for", correct: false },
+          { text: "D. along", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi đã nhận phản hồi từ mọi người ngoại trừ Jane.\"</div><div class='explanation-step'><strong>2. Phân tích từ loại:</strong> <code>except + Noun</code> (ngoại trừ).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> <code>except</code> thể hiện ngoại trừ Jane.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B, C, D không mang nghĩa ngoại trừ.</div>"
+      },
+      {
+        id: 107,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 107: She prefers staying at home ________ going out.",
+        options: [
+          { text: "A. to", correct: true },
+          { text: "B. than", correct: false },
+          { text: "C. for", correct: false },
+          { text: "D. with", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Cô ấy thích ở nhà hơn đi ra ngoài.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>prefer V-ing TO V-ing</code> (thích làm gì hơn làm gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ đi với 'prefer' là <code>to</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B (than) dùng cho 'would rather', không đi với 'prefer'.</div>"
+      },
+      {
+        id: 108,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 108: Family values are important because they teach children what is right ________ wrong in life.",
+        options: [
+          { text: "A. or", correct: true },
+          { text: "B. and", correct: false },
+          { text: "C. with", correct: false },
+          { text: "D. to", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Giá trị gia đình dạy trẻ em biết điều gì đúng hay sai.\"</div><div class='explanation-step'><strong>2. Phân tích cụm từ:</strong> <code>right or wrong</code> (đúng hay sai).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Cụm Lựa chọn đối lập dùng <code>or</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không thành ngữ chuẩn.</div>"
+      },
+      {
+        id: 109,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 109: Plastic cups can be used ________ containers for growing plants.",
+        options: [
+          { text: "A. as", correct: true },
+          { text: "B. for", correct: false },
+          { text: "C. with", correct: false },
+          { text: "D. in", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Cốc nhựa có thể dùng như là bình chứa để trồng cây.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>be used as + Noun</code> (dùng như là cái gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau là danh từ chỉ vai trò 'containers' ➔ <code>as</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> 'used for' phải đi với V-ing (for growing).</div>"
+      },
+      {
+        id: 110,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 110: Some music hits get more than 10 million views ________ less than 20 minutes.",
+        options: [
+          { text: "A. in", correct: true },
+          { text: "B. at", correct: false },
+          { text: "C. on", correct: false },
+          { text: "D. for", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Nhạc hit đạt 10 triệu view trong chưa đầy 20 phút.\"</div><div class='explanation-step'><strong>2. Phân tích giới từ:</strong> <code>in + khoảng thời gian</code> (trong vòng bao lâu).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Dùng <code>in</code> với 'less than 20 minutes'.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B dùng cho mốc giờ, C dùng cho ngày.</div>"
+      },
+      {
+        id: 111,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 111: Thanks ________ social media, some artists can become popular quickly.",
+        options: [
+          { text: "A. to", correct: true },
+          { text: "B. for", correct: false },
+          { text: "C. with", correct: false },
+          { text: "D. by", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Nhờ có mạng xã hội, một số nghệ sĩ nổi tiếng nhanh chóng.\"</div><div class='explanation-step'><strong>2. Phân tích thành ngữ:</strong> <code>Thanks to + Noun</code> (Nhờ có...).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Cụm cố định <code>Thanks to</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không hợp thành cụm mang nghĩa 'nhờ có'.</div>"
+      },
+      {
+        id: 112,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 112: Her tired brain cannot deal ________ that problem.",
+        options: [
+          { text: "A. with", correct: true },
+          { text: "B. for", correct: false },
+          { text: "C. to", correct: false },
+          { text: "D. in", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bộ não mệt mỏi không thể xử lý vấn đề đó.\"</div><div class='explanation-step'><strong>2. Phân tích phrasal verb:</strong> <code>deal with + Noun</code> (giải quyết/xử lý).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> 'deal' đi kèm <code>with</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không đi với 'deal'.</div>"
+      },
+      {
+        id: 113,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 113: Doing housework as a family makes children feel they are members ________ a team.",
+        options: [
+          { text: "A. of", correct: true },
+          { text: "B. in", correct: false },
+          { text: "C. with", correct: false },
+          { text: "D. to", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Làm việc nhà giúp trẻ cảm thấy là thành viên của đội.\"</div><div class='explanation-step'><strong>2. Phân tích giới từ:</strong> <code>members of a team</code> (thành viên của một nhóm).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ sở hữu <code>of</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không hợp chuẩn cụm từ.</div>"
+      },
+      {
+        id: 114,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 114: Two students are talking ________ a music show.",
+        options: [
+          { text: "A. about", correct: true },
+          { text: "B. for", correct: false },
+          { text: "C. to", correct: false },
+          { text: "D. with", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Hai học sinh đang nói chuyện về một show nhạc.\"</div><div class='explanation-step'><strong>2. Phân tích giới từ:</strong> <code>talk about + Topic</code> (nói về chủ đề gì).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Dùng <code>about</code> chỉ chủ đề cuộc nói chuyện.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> C & D (talk to/with) là nói với ai.</div>"
+      },
+      {
+        id: 115,
+        section: "II. Complete the sentences with suitable prepositions.",
+        question: "Question 115: I advise you to collect information ________ different sources including the Internet.",
+        options: [
+          { text: "A. from", correct: true },
+          { text: "B. in", correct: false },
+          { text: "C. at", correct: false },
+          { text: "D. with", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi khuyên bạn thu thập thông tin từ nhiều nguồn.\"</div><div class='explanation-step'><strong>2. Phân tích giới từ:</strong> <code>collect information from + Noun</code> (từ nguồn nào).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Giới từ xuất xứ nguồn là <code>from</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Không chỉ xuất xứ nguồn.</div>"
+      },
+      {
+        id: 116,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 116: I was late for the show because I forgot my entrance ticket. (OF)",
+        options: [
+          { text: "A. because of forgetting", correct: true },
+          { text: "B. because of I forgot", correct: false },
+          { text: "C. because forgetting of", correct: false },
+          { text: "D. because of forget", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tôi trễ show vì đã quên vé vào cửa.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>because + S + V</code> ➔ <code>because of + V-ing</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>because of forgetting</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B dùng mệnh đề sau 'because of', C & D sai cấu trúc.</div>"
+      },
+      {
+        id: 117,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 117: Imagining our life without social interaction is difficult. (IT)",
+        options: [
+          { text: "A. It is difficult", correct: true },
+          { text: "B. It was difficult", correct: false },
+          { text: "C. It is difficulty", correct: false },
+          { text: "D. It hard is", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Tưởng tượng cuộc sống không có tương tác xã hội thật khó.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>V-ing + is + Adj</code> ➔ <code>It is + Adj + to V</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>It is difficult</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B chia quá khứ, C dùng danh từ, D sai từ.</div>"
+      },
+      {
+        id: 118,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 118: My protests were ignored by everybody. (TOOK)",
+        options: [
+          { text: "A. took notice of", correct: true },
+          { text: "B. took care of", correct: false },
+          { text: "C. take notice of", correct: false },
+          { text: "D. took no notice", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Sự phản đối của tôi bị ngó lơ.\" (Không ai chú ý đến).</div><div class='explanation-step'><strong>2. Phân tích thành ngữ:</strong> <code>take notice of</code> (chú ý đến). Đã có 'Nobody' ➔ <code>Nobody took notice of my protests</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>took notice of</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B sai nghĩa, C hiện tại, D thiếu 'of'.</div>"
+      },
+      {
+        id: 119,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 119: My friend thinks this movie is more fascinating than the others. (MOST)",
+        options: [
+          { text: "A. the most fascinating", correct: true },
+          { text: "B. most fascinating", correct: false },
+          { text: "C. the fascinating most", correct: false },
+          { text: "D. is most fascinating", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bạn tôi nghĩ phim này hay hơn những phim khác.\" (Hay nhất).</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> So sánh nhất <code>the most + Adj dài</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>the most fascinating</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B thiếu 'the', C sai vị trí, D thừa 'is'.</div>"
+      },
+      {
+        id: 120,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 120: This is the first time I have watched Opera. (NEVER)",
+        options: [
+          { text: "A. have never", correct: true },
+          { text: "B. never have", correct: false },
+          { text: "C. has never", correct: false },
+          { text: "D. had never", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Đây là lần đầu tôi xem Opera.\" (Chưa bao giờ xem).</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>This is the first time...</code> ➔ <code>S + have/has + NEVER + V3 + before</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 2 từ <code>have never</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B sai vị trí, C dùng 'has' cho 'I', D chia quá khứ.</div>"
+      },
+      {
+        id: 121,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 121: The old school hall wasn't big enough to put on concerts. (TOO)",
+        options: [
+          { text: "A. was too small", correct: true },
+          { text: "B. was too big", correct: false },
+          { text: "C. too small was", correct: false },
+          { text: "D. is too small", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Hội trường cũ không đủ lớn.\" (Quá nhỏ).</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>not + Adj + enough</code> ➔ <code>too + Tính từ trái nghĩa</code> (small).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>was too small</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B sai nghĩa, C sai vị trí, D sai thì.</div>"
+      },
+      {
+        id: 122,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 122: His parents will allow him to play music in his free time. (LET)",
+        options: [
+          { text: "A. let him play", correct: true },
+          { text: "B. let him to play", correct: false },
+          { text: "C. lets him play", correct: false },
+          { text: "D. let playing", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Bố mẹ sẽ cho phép anh ấy chơi nhạc.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>allow sb to V</code> ➔ <code>let + sb + V-bare</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Sau 'will' dùng 3 từ <code>let him play</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B thừa 'to', C chia 'lets' sau 'will', D thiếu 'him'.</div>"
+      },
+      {
+        id: 123,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 123: He started play the guitar six years ago. (PLAYED)",
+        options: [
+          { text: "A. has played", correct: true },
+          { text: "B. played", correct: false },
+          { text: "C. has been played", correct: false },
+          { text: "D. have played", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Anh ấy bắt đầu chơi guitar 6 năm trước.\" (Đã chơi 6 năm).</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>started + ago</code> ➔ <code>have/has + V3 + for</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Với chủ ngữ 'He' điền 2 từ <code>has played</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B quá khứ đơn, C bị động, D sai chủ ngữ.</div>"
+      },
+      {
+        id: 124,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 124: The band decided to delay their concert because the weather was bad. (DESPITE)",
+        options: [
+          { text: "A. Despite the bad", correct: true },
+          { text: "B. Despite of bad", correct: false },
+          { text: "C. Despite weather bad", correct: false },
+          { text: "D. Despite the weather was", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Hoãn show vì thời tiết xấu.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>because + S + V</code> ➔ <code>Despite + Cụm Noun (the + Adj + Noun)</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>Despite the bad</code> (ghép với 'weather').</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B thừa 'of', C sai vị trí tính từ, D giữ nguyên S+V.</div>"
+      },
+      {
+        id: 125,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 125: 'Let's to the theatre tonight' she suggested. (SUGGESTED)",
+        options: [
+          { text: "A. suggested going", correct: true },
+          { text: "B. suggested to go", correct: false },
+          { text: "C. suggested go", correct: false },
+          { text: "D. suggested that go", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"'Tối nay đi xem hát nhé' cô ấy gợi ý.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>suggest + V-ing</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 2 từ <code>suggested going</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> 'Suggest' không đi với to-V hay V-bare.</div>"
+      },
+      {
+        id: 126,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 126: Why don't you go to Mono's music show in Hanoi this month? (HOW)",
+        options: [
+          { text: "A. How about going", correct: true },
+          { text: "B. How about to go", correct: false },
+          { text: "C. How about go", correct: false },
+          { text: "D. How to go", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Sao bạn không đi xem show Mono?\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>Why don't you + V-bare?</code> ➔ <code>How about + V-ing?</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>How about going</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> Sau 'How about' đi với V-ing.</div>"
+      },
+      {
+        id: 127,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 127: I'll let you borrow the book, but you must promise to return it next week. (IF)",
+        options: [
+          { text: "A. If you promise", correct: true },
+          { text: "B. If you promised", correct: false },
+          { text: "C. If promise you", correct: false },
+          { text: "D. If you will promise", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Cho mượn sách nếu bạn hứa trả tuần tới.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> Câu điều kiện loại 1: <code>If + S + V (Hiện tại đơn)</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>If you promise</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B chia quá khứ, C đảo từ, D thừa 'will'.</div>"
+      },
+      {
+        id: 128,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 128: David went home before I arrived. (GONE)",
+        options: [
+          { text: "A. David had gone", correct: true },
+          { text: "B. David has gone", correct: false },
+          { text: "C. David went gone", correct: false },
+          { text: "D. David was gone", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"David đã về nhà trước khi tôi đến.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> Hành động xảy ra trước quá khứ ➔ <strong>Quá khứ hoàn thành</strong> (had + V3).</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>David had gone</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B hiện tại hoàn thành, C & D sai thì.</div>"
+      },
+      {
+        id: 129,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 129: Nam plans to join his school's Green lifestyle club this week. (GOING)",
+        options: [
+          { text: "A. Nam is going to", correct: true },
+          { text: "B. Nam is going", correct: false },
+          { text: "C. Nam will going to", correct: false },
+          { text: "D. Nam goes to", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Nam có kế hoạch tham gia CLB Lối sống xanh.\"</div><div class='explanation-step'><strong>2. Phân tích cấu trúc:</strong> <code>plan to V</code> ➔ <code>be going to + V-bare</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 4 từ <code>Nam is going to</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B thiếu 'to', C & D sai thì.</div>"
+      },
+      {
+        id: 130,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 130: Pollution affects the environment in many ways. (AFFECTED)",
+        options: [
+          { text: "A. environment is affected", correct: true },
+          { text: "B. environment was affected", correct: false },
+          { text: "C. environment is affect", correct: false },
+          { text: "D. environment has affected", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Ô nhiễm làm ảnh hưởng đến môi trường.\"</div><div class='explanation-step'><strong>2. Phân tích bị động:</strong> Bị động Hiện tại đơn: <code>is + V3/ed</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Ghép với 'The' ở đề bài thành <code>environment is affected</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B quá khứ, C sai V3, D thể chủ động.</div>"
+      },
+      {
+        id: 131,
+        section: "III. Complete the sentences with NO MORE THAN THREE WORDS.",
+        question: "Question 131: The club members will clean up all the classrooms. (CLEANED)",
+        options: [
+          { text: "A. will be cleaned", correct: true },
+          { text: "B. will cleaned", correct: false },
+          { text: "C. are cleaned", correct: false },
+          { text: "D. will be clean", correct: false }
+        ],
+        explanation: "<div class='explanation-step'><strong>1. Dịch câu gốc:</strong> \"Thành viên sẽ dọn dẹp tất cả phòng học.\"</div><div class='explanation-step'><strong>2. Phân tích bị động:</strong> Bị động Tương lai đơn: <code>will be + V3/ed</code>.</div><div class='explanation-step'><strong>3. Tại sao A ĐÚNG?</strong> Điền 3 từ <code>will be cleaned</code>.</div><div class='explanation-step'><strong>4. Tại sao B, C, D SAI?</strong> B thiếu 'be', C sai thì hiện tại, D thiếu V3.</div>"
+      }
+    ];
+
+    let userAnswers = {};
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function renderQuiz() {
+      const quizBody = document.getElementById('quiz-body');
+      quizBody.innerHTML = '';
+
+      quizData.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `question-${q.id}`;
+
+        const shuffledOptions = shuffleArray(q.options);
+
+        let optionsHTML = '<div class="options-grid">';
+        shuffledOptions.forEach((opt) => {
+          optionsHTML += `
+            <button class="btn-option" 
+                    onclick="checkAnswer(${q.id}, ${opt.correct}, this)" 
+                    data-correct="${opt.correct}">
+              ${opt.text}
+            </button>
+          `;
+        });
+        optionsHTML += '</div>';
+
+        card.innerHTML = `
+          <div class="section-badge">${q.section}</div>
+          <h3>${q.question}</h3>
+          ${optionsHTML}
+          <div class="explanation-box" id="exp-${q.id}">
+            <div class="explanation-title">💡 GIẢI THÍCH CHI TIẾT TỪ MS LÊ HẰNG:</div>
+            <div class="explanation-content">${q.explanation}</div>
+          </div>
+        `;
+
+        quizBody.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qId, isCorrect, btnElement) {
+      const card = document.getElementById(`question-${qId}`);
+      const buttons = card.querySelectorAll('.btn-option');
+      const expBox = document.getElementById(`exp-${qId}`);
+
+      if (userAnswers[qId] !== undefined) return;
+
+      userAnswers[qId] = isCorrect;
+
+      buttons.forEach(btn => {
+        btn.classList.add('disabled');
+        if (btn.getAttribute('data-correct') === 'true') {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        confetti({
+          particleCount: 55,
+          spread: 65,
+          origin: { y: 0.8 }
+        });
+      } else {
+        playSound('wrong');
+        btnElement.classList.add('wrong');
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 450);
+      }
+
+      expBox.classList.add('show');
+    }
+
+    function submitQuiz() {
+      const totalQuestions = quizData.length;
+      let score = 0;
+
+      Object.values(userAnswers).forEach(ans => {
+        if (ans === true) score++;
+      });
+
+      const percentage = (score / totalQuestions) * 100;
+      let feedback = "";
+
+      if (percentage < 50) {
+        feedback = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else if (percentage <= 80) {
+        feedback = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+      } else {
+        feedback = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+      }
+
+      document.getElementById('scoreDisplay').innerText = `${score} / ${totalQuestions}`;
+      document.getElementById('feedbackText').innerText = feedback;
+      document.getElementById('resultModal').style.display = 'flex';
+
+      if (percentage >= 80) {
+        confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('resultModal').style.display = 'none';
+    }
+
+    window.onload = renderQuiz;
+  </script>
+</body>
+</html>
